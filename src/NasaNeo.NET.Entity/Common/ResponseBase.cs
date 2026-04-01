@@ -1,7 +1,9 @@
+using System.Text.Json.Serialization;
+
 namespace NasaNeo.NET.Entity.Common;
 
 public record ResponseBase
 {
-    //TODO: JSON object name is "links"
+    [JsonPropertyName("links")]
     public required Link Link { get; init; }
 }

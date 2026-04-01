@@ -3,11 +3,16 @@ using NasaNeo.NET.Entity.Feed;
 
 namespace NasaNeo.NET.Infrastructure;
 
-internal class NasaNeoApiClient(HttpClient httpClient) : INasaNeoApiClient
+public class NasaNeoApiClient(HttpClient httpClient) : INasaNeoApiClient
 {
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower
+    };
+
     public async Task<FeedResponse> GetFeedAsync(string apiKey, DateOnly? startDate, DateOnly? endDate)
     {
-        var requestUrl = $"/feed?api_key={apiKey}";
+        var requestUrl = $"feed?api_key={apiKey}";
 
         if (startDate is not null)
         {
@@ -24,7 +29,7 @@ internal class NasaNeoApiClient(HttpClient httpClient) : INasaNeoApiClient
         response.EnsureSuccessStatusCode();
         
         var content = await response.Content.ReadAsStringAsync();
-        var feedResponse = JsonSerializer.Deserialize<FeedResponse>(content);
+        var feedResponse = JsonSerializer.Deserialize<FeedResponse>(content, JsonOptions);
         
         return feedResponse ?? throw new InvalidOperationException("Failed to deserialize feed response.");
     }

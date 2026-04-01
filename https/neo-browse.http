@@ -1,0 +1,3 @@
+### GET request to example server
+GET {{client.host}}/browse?api_key={{client.key}}
+###

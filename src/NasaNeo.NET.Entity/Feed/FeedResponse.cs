@@ -5,7 +5,7 @@ namespace NasaNeo.NET.Entity.Feed;
 
 public record FeedResponse : ResponseBase
 {
-    public BigInteger ElementCount { get; init; }
+    public long ElementCount { get; init; }
     
-    public required IReadOnlyDictionary<string, FeedObjectResponse> NearEarthObjects { get; init; }
+    public required IReadOnlyDictionary<string, IReadOnlyList<FeedObjectResponse>> NearEarthObjects { get; init; }
 }

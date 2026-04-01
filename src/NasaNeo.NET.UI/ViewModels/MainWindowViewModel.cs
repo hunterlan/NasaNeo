@@ -1,17 +1,24 @@
-﻿using System;
+using System;
 using System.Collections.ObjectModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace NasaNeo.NET.UI.ViewModels;
 
 public partial class MainWindowViewModel : ViewModelBase
 {
-    public string Greeting { get; } = "Welcome to Avalonia!";
-    
+    private readonly IServiceProvider _serviceProvider;
+
+    public MainWindowViewModel(IServiceProvider serviceProvider)
+    {
+        _serviceProvider = serviceProvider;
+        _currentPage = _serviceProvider.GetRequiredService<FeedPageViewModel>();
+    }
+
     [ObservableProperty]
     private bool _isPaneOpen = true;
     
@@ -19,7 +26,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private NavigationItemTemplate? _selectedNavigationItem;
     
     [ObservableProperty]
-    private ViewModelBase _currentPage = new FeedPageViewModel();
+    private ViewModelBase _currentPage;
     
     partial void OnSelectedNavigationItemChanged(NavigationItemTemplate? value)
     {
@@ -28,13 +35,18 @@ public partial class MainWindowViewModel : ViewModelBase
             return;
         }
         
-        var instance = Activator.CreateInstance(value.ModelType);
+        var instance = _serviceProvider.GetRequiredService(value.ModelType);
         if (instance is null)
         {
             return;
         }
 
-        CurrentPage = instance as ViewModelBase;
+        if (instance is not ViewModelBase vm)
+        {
+            return;
+        }
+
+        CurrentPage = vm;
     }
 
     public ObservableCollection<NavigationItemTemplate> NavItems { get; } =
