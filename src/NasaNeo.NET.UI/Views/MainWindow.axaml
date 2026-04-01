@@ -20,20 +20,29 @@
                CompactPaneLength="48"
                OpenPaneLength="200">
         <SplitView.Pane>
-            <StackPanel>
-                <Button Content="☰" Command="{Binding TogglePaneCommand}"
-                        Width="48" HorizontalAlignment="Left" />
-                <ListBox Background="Transparent">
-                    <ListBoxItem>Feed</ListBoxItem>
-                    <ListBoxItem>Browse</ListBoxItem>
-                    <ListBoxItem>Settings</ListBoxItem>
+            <StackPanel Spacing="5" Margin="5">
+                <Button Command="{Binding TogglePaneCommand}"
+                        HorizontalAlignment="Left">
+                    <PathIcon Data="{StaticResource LineHorizontal3Regular}"></PathIcon>
+                </Button>
+                <ListBox Background="Transparent" 
+                         ItemsSource="{Binding NavItems}"
+                         SelectedItem="{Binding SelectedNavigationItem}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:NavigationItemTemplate}">
+                            <StackPanel Spacing="15" Orientation="Horizontal">
+                                <PathIcon Data="{Binding Icon}"></PathIcon>
+                                <TextBlock Text="{Binding Label}"></TextBlock>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
                 </ListBox>
             </StackPanel>
         </SplitView.Pane>
         <SplitView.Content>
-            <ContentControl>
-                <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </ContentControl>
+            <Border CornerRadius="16 0 0 0 ">
+                <TransitioningContentControl Content="{Binding CurrentPage}"></TransitioningContentControl>
+            </Border>
         </SplitView.Content>
     </SplitView>
 
