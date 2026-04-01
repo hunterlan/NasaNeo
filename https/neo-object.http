@@ -1,0 +1,4 @@
+### GET request to example server
+GET {{client.host}}/neo/3745999?api_key={{client.key}}
+
+###
