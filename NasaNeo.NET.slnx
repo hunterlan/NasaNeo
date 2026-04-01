@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="src/NasaNeo.NET.Entity/NasaNeo.NET.Entity.csproj" />
+  <Project Path="src/NasaNeo.NET.Infrastructure/NasaNeo.NET.Infrastructure.csproj" />
+  <Project Path="tests/NasaNeo.NET.Tests/NasaNeo.NET.Tests.csproj" />
 </Solution>
