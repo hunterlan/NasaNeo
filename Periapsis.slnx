@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/Periapsis.Entity/Periapsis.Entity.csproj" />
+  <Project Path="src/Periapsis.Infrastructure/Periapsis.Infrastructure.csproj" />
+  <Project Path="src/Periapsis.UI/Periapsis.UI.csproj" />
+  <Project Path="tests/Periapsis.Tests/Periapsis.Tests.csproj" />
+</Solution>

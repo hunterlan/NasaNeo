@@ -1,0 +1,10 @@
+namespace Periapsis.Entity.Common;
+
+public record Link
+{
+    public string? Self { get; init; }
+    
+    public string? Next { get; init; }
+    
+    public string? Previous { get; init; }
+}
