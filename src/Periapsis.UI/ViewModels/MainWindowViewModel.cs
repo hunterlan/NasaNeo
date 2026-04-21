@@ -13,6 +13,13 @@ public partial class MainWindowViewModel : ViewModelBase
 {
     private readonly IServiceProvider _serviceProvider;
 
+    // Design-time constructor
+    public MainWindowViewModel()
+    {
+        _serviceProvider = null!;
+        _currentPage = new BrowsePageViewModel();
+    }
+
     public MainWindowViewModel(IServiceProvider serviceProvider)
     {
         _serviceProvider = serviceProvider;
@@ -30,7 +37,7 @@ public partial class MainWindowViewModel : ViewModelBase
     
     partial void OnSelectedNavigationItemChanged(NavigationItemTemplate? value)
     {
-        if (value is null)
+        if (value is null || _serviceProvider is null)
         {
             return;
         }
@@ -51,6 +58,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     public ObservableCollection<NavigationItemTemplate> NavItems { get; } =
     [
+        new(typeof(DailyHazardsPageViewModel), "WarningRegular"),
         new(typeof(FeedPageViewModel), "AppTitleRegular"),
         new(typeof(BrowsePageViewModel), "SearchRegular"),
         new(typeof(SettingsPageViewModel), "SettingsRegular")
@@ -67,13 +75,14 @@ public class NavigationItemTemplate
         ModelType = modelType;
         Label = modelType.Name.Replace("PageViewModel", "");
 
-        Application.Current!.TryFindResource(iconKey, out var res);
-        Icon = (StreamGeometry)res!;
+        object? res = null;
+        Application.Current?.TryFindResource(iconKey, out res);
+        Icon = res as StreamGeometry;
     }
     
     public string Label { get; }
 
     public Type ModelType { get; }
     
-    public StreamGeometry Icon { get; }
+    public StreamGeometry? Icon { get; }
 }

@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:controls="using:Periapsis.UI.Controls"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Periapsis.UI.Views.DailyHazardsPageView">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0 0 0 16">
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="Today's Approaches" FontWeight="Bold" FontSize="24"/>
+                <TextBlock Text="Monitoring near-Earth objects approaching within 0.05 AU" FontSize="12"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <Button Content="Export CSV"/>
+                <Button Content="Sync Live Feed" Background="DeepSkyBlue" Foreground="White"/>
+            </StackPanel>
+        </StackPanel>
+        <WrapPanel Orientation="Horizontal">
+            <controls:StatCard Title="Active Hazards (PHA)"
+                               Icon="{StaticResource WarningRegular}"
+                               Count="0"
+                               CardBackground="#EF5350"
+                               Margin="0 0 12 0"/>
+            <controls:StatCard Title="Approaches &lt; 5 LD"
+                               Icon="{StaticResource ArrowTrendingRegular}"
+                               Count="0"
+                               CardBackground="#FFC107"
+                               Margin="0 0 12 0"/>
+            <controls:StatCard Title="Newly Discovered"
+                               Icon="{StaticResource SparkleRegular}"
+                               Count="0"
+                               Margin="0 0 12 0"/>
+            <controls:StatCard Title="SBDB Orbit Updates"
+                               Icon="{StaticResource ArrowSyncRegular}"
+                               Count="0"/>
+        </WrapPanel>
+    </DockPanel>
+</UserControl>
